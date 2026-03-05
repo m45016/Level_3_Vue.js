@@ -25,13 +25,16 @@
       <plan-picker></plan-picker>
     </div>
   </div>
+  
   <script src="vue.global.js"></script>
+  
   <script type="text/x-template" id="plan-picker-template">
     <div class="plans">
-      <plan v-for="plan in plans" :name="plan" :selected="plan===selectedPlan" v-on:select="selectPlan"></plan>
+      <plan-picker-item v-for="plan in plans" :name="plan" :selected="plan===selectedPlan" v-on:select="selectPlan"></plan-picker-item>
     </div>
   </script>
-  <script type="text/x-template" id="plan-template">
+  
+  <script type="text/x-template" id="plan-picker-item-template">
     <div class="plan" :class="{activePlan: selected}" @click="select">
       <div class="description">
         <span class="title">
@@ -40,9 +43,10 @@
       </div>
     </div>
   </script>
+  
   <script>
-    let PlanComponent = {
-      template: '#plan-template',
+    let PlanPickerItemComponent = {
+      template: '#plan-picker-item-template',
       props: {
         name: { type: String, required: true },
         selected: {type: Boolean, default: false}
@@ -55,7 +59,7 @@
     }
     let PlanPickerComponent = {
       template: '#plan-picker-template',
-      components: { plan: PlanComponent },
+      components: {'plan-picker-item': PlanPickerItemComponent },
       data() {
         return {
           plans: ['The Single', 'The Curious', 'The Addict'],
@@ -65,7 +69,6 @@
       methods:{
         selectPlan(plan){
           this.selectedPlan = plan;
-          console.log(this.selectedPlan);
         }
       }
     }
