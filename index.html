@@ -5,6 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Components Vue.js</title>
+  <style>
+    .plan{
+      box-sizing: border-box;
+      width: 100px;
+      cursor: pointer;
+    }
+    .activePlan{
+      border: 1px solid green;
+    }
+  </style>
 </head>
 
 <body>
@@ -18,11 +28,11 @@
   <script src="vue.global.js"></script>
   <script type="text/x-template" id="plan-picker-template">
     <div class="plans">
-      <plan v-for="plan in plans" :name="plan"></plan>
+      <plan v-for="plan in plans" :name="plan" :selected="plan===selectedPlan" v-on:select="selectPlan"></plan>
     </div>
   </script>
   <script type="text/x-template" id="plan-template">
-    <div class="plan">
+    <div class="plan" :class="{activePlan: selected}" @click="select">
       <div class="description">
         <span class="title">
           {{name}}
@@ -34,7 +44,13 @@
     let PlanComponent = {
       template: '#plan-template',
       props: {
-        name: { type: String, required: true }
+        name: { type: String, required: true },
+        selected: {type: Boolean, default: false}
+      },
+      methods:{
+        select(){
+          this.$emit('select',this.name)
+        }
       }
     }
     let PlanPickerComponent = {
@@ -42,7 +58,14 @@
       components: { plan: PlanComponent },
       data() {
         return {
-          plans: ['The Single', 'The Curious', 'The Addict']
+          plans: ['The Single', 'The Curious', 'The Addict'],
+          selectedPlan: null
+        }
+      },
+      methods:{
+        selectPlan(plan){
+          this.selectedPlan = plan;
+          console.log(this.selectedPlan);
         }
       }
     }
