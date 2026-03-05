@@ -10,12 +10,15 @@
     <click-counter></click-counter>
   </div>
   <script src="vue.global.js"></script>
+  <script type="text/x-template" id="click-counter-template">
+    <button @click="counter++">the count is: {{counter}}</button>
+  </script>
   <script>
     Vue.createApp({
 
     })
     .component('click-counter',{
-      template: '<button @click="counter++">{{counter}}</button>',
+      template: '#click-counter-template',
       data(){
         return{
           counter: 0
