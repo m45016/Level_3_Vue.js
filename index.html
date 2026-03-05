@@ -55,6 +55,9 @@
         select(){
           this.$emit('select',this.name)
         }
+      },
+      created(){
+        console.log('Created: plan picker item');
       }
     }
     let PlanPickerComponent = {
@@ -70,10 +73,16 @@
         selectPlan(plan){
           this.selectedPlan = plan;
         }
+      },
+      created(){
+        console.log('Created: plan picker');
       }
     }
     Vue.createApp({
-      components: {PlanPicker: PlanPickerComponent}
+      components: {PlanPicker: PlanPickerComponent},
+      created(){
+        console.log('Created: Vue app');
+      }
     })
       .mount('#app');
   </script>
