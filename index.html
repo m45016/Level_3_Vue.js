@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Components Vue.js</title>
 </head>
+
 <body>
   <div id="app">
     <div class="content">
@@ -29,22 +31,26 @@
     </div>
   </script>
   <script>
-    Vue.createApp({})
-    .component('plan-picker',{
+    let PlanComponent = {
+      template: '#plan-template',
+      props: {
+        name: { type: String, required: true }
+      }
+    }
+    let PlanPickerComponent = {
       template: '#plan-picker-template',
-      data(){
+      components: { plan: PlanComponent },
+      data() {
         return {
-          plans:['The Single', 'The Curious', 'The Addict']
+          plans: ['The Single', 'The Curious', 'The Addict']
         }
       }
+    }
+    Vue.createApp({
+      components: {PlanPicker: PlanPickerComponent}
     })
-    .component('plan',{
-      template: '#plan-template',
-      props:{
-        name: {type: String, required: true}
-      }
-    })
-    .mount('#app');
+      .mount('#app');
   </script>
 </body>
+
 </html>
